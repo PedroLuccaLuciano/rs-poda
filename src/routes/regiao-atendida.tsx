@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, MapPin, Siren, Truck } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { ServicePage, servicePageHead, DUVIDAS_GERAIS, type Duvida } from "@/components/ServicePage";
 import { CIDADES } from "@/lib/company";
 
@@ -10,6 +10,10 @@ const duvidas: Duvida[] = [
     q: "Atendem fora dessas cidades?",
     a: "Sim, nas demais cidades de Santa Catarina sob orçamento, com visita ao local.",
   },
+  {
+    q: "Cobram deslocamento?",
+    a: "Cidades mais distantes podem ter custo de deslocamento e visita antes do orçamento. Mande a cidade e a foto no WhatsApp para saber.",
+  },
   ...DUVIDAS_GERAIS.filter((d) => d.q !== "Quais cidades vocês atendem?"),
 ];
 
@@ -17,51 +21,54 @@ export const Route = createFileRoute("/regiao-atendida")({
   head: () =>
     servicePageHead({
       path: PATH,
-      title: "Poda de Árvores em Joinville e Região: Cidades Atendidas | RS Poda",
+      title: "Poda e Remoção de Árvores no Norte de SC | RS Poda",
       description:
-        "A RS Poda atende Joinville, Araquari, São Francisco do Sul, Jaraguá do Sul, Barra Velha, Itajaí, Balneário Camboriú e mais cidades de SC com poda, remoção e roçada.",
-      serviceName: "Poda de árvores em Joinville e região",
+        "A RS Poda atende Joinville, Araquari, São Francisco do Sul, Jaraguá do Sul, Itajaí, Balneário Camboriú e mais cidades de SC com poda, remoção e roçada.",
+      serviceName: "Cidades atendidas",
+      semService: true,
       duvidas,
+      preload: "munck3",
     }),
   component: () => (
     <ServicePage
       slug="regiao"
       path={PATH}
-      hero={{ image: "munck3", alt: "Poda de palmeiras com cesto aéreo em via urbana" }}
-      h1="Poda de árvores em Joinville e região"
-      intro={`Atendemos ${CIDADES.length} cidades do norte e do litoral de Santa Catarina, e as demais cidades do estado sob orçamento.`}
-      destaques={[
-        { icon: MapPin, title: `${CIDADES.length} cidades`, text: "Norte e litoral de SC" },
-        { icon: Truck, title: "Munck próprio", text: "Vai até o local" },
-        { icon: Clock, title: "Seg. a sáb.", text: "Das 7h às 21h" },
-        { icon: Siren, title: "Emergência", text: "Árvore com risco: ligue" },
-      ]}
+      hero={{ image: "munck3", alt: "Cesto sobre palmeiras ao lado de muro e casas" }}
+      h1="Cidades atendidas pela RS Poda no norte e litoral de SC"
+      intro="A RS Poda atende Joinville, Araquari e mais 12 cidades do norte e do litoral de Santa Catarina, de Garuva a Balneário Camboriú. As demais cidades do estado são atendidas sob orçamento, com visita ao local. A equipe e o munck saem de Joinville."
       blocos={[
         {
-          title: "Cidades atendidas",
+          title: "Lista de cidades",
           body: (
-            <>
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {CIDADES.map((c) => (
-                  <li key={c} className="flex items-center gap-3 rounded-xl border border-border bg-card px-5 py-3">
-                    <MapPin aria-hidden="true" className="size-5 shrink-0 text-accent-strong" />
-                    <span className="font-semibold text-primary">{c}</span>
-                  </li>
-                ))}
-              </ul>
-              <p>Demais cidades de Santa Catarina sob orçamento, com visita ao local.</p>
-            </>
+            <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-3">
+              {CIDADES.map((c) => (
+                <li key={c} className="flex items-center gap-2 border-t border-border py-2.5 text-[16px]">
+                  <MapPin aria-hidden="true" className="size-4 shrink-0 text-folha-texto" />
+                  {c}
+                </li>
+              ))}
+            </ul>
+          ),
+        },
+        {
+          title: "E fora da lista?",
+          body: (
+            <p>
+              Mande a cidade e a foto da árvore no WhatsApp. Cidades mais distantes podem ter custo de deslocamento e
+              visita antes do orçamento.
+            </p>
           ),
         },
       ]}
       usosTitle="O que fazemos em toda a região"
       usos={[
-        { title: "Poda de árvores", text: "Em até 30 metros, inclusive perto da rede elétrica." },
-        { title: "Remoção de árvores", text: "De pequeno a grande porte, com munck." },
+        { title: "Poda de árvores", text: "Até 30 m, com munck, cesto aéreo e escalada." },
+        { title: "Remoção de árvores", text: "De pequeno a grande porte, em partes." },
         { title: "Palmeiras", text: "Poda, limpeza e remoção." },
         { title: "Roçada e limpeza", text: "Terrenos, chácaras, condomínios e empresas." },
       ]}
-      fotos={[]}
+      mostraSama={false}
+      fotos={["munck4"]}
       duvidasTitle="Dúvidas sobre a região atendida"
       duvidas={duvidas}
     />

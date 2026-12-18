@@ -1,28 +1,45 @@
 # RS Poda
 
-> Empresa de poda de árvores, remoção de árvores e roçada de terrenos em Joinville, Araquari, São Francisco do Sul e região; outras cidades de Santa Catarina sob orçamento, com visita ao local. Equipe própria com EPIs, motosserras STIHL, cesto aéreo e caminhão munck. Orçamento gratuito pelo WhatsApp.
+> A RS Poda é uma empresa de poda de árvores, remoção de árvores, poda e remoção de palmeiras e roçada de terreno em Joinville (SC). Atende Joinville, Araquari e mais 12 cidades do norte e do litoral de Santa Catarina. Equipe própria, caminhão munck, cesto aéreo e escalada, em até 30 metros de altura. Orçamento sem compromisso pelo WhatsApp, a partir de uma foto.
 
-## Serviços
-- Poda de árvores em altura (até 30 metros, inclusive próximo à rede elétrica)
-- Remoção e derrubada segura de árvores de pequeno a grande porte
-- Roçada de lotes, chácaras, condomínios e áreas industriais
-- Limpeza e retirada de resíduos vegetais (galhos, troncos e entulho)
-
-## Contato
-- Site: https://rspoda.com.br/
-- Telefone/WhatsApp: +55 47 99943-9286
+## Dados da empresa
+- Nome: RS Poda (mesma empresa da RS Munck, que aluga caminhão munck com operador)
+- CNPJ: 49.659.898/0001-01
 - Endereço: R. Olga Trusz Sboinski, 130, Joinville, SC, 89209-275
+- WhatsApp e telefone: +55 47 99943-9286
+- E-mail: contato@rspoda.com.br
+- Horário: segunda a sábado, das 7h às 21h. Emergência (árvore caída ou com risco de queda): ligue.
+- Equipe de poda: NR-35 (trabalho em altura) e ART quando o serviço pede.
+- Atualizado em: dezembro de 2026
 
-## Área de atendimento
-Joinville, Araquari, São Francisco do Sul, Garuva, Balneário Barra do Sul, Guaramirim, Jaraguá do Sul, Schroeder, Barra Velha, Balneário Piçarras, Penha, Navegantes, Itajaí e Balneário Camboriú. Demais cidades de Santa Catarina sob orçamento, com visita ao local.
+## O que a RS Poda faz
+- Poda de árvores: de pequeno a grande porte, em até 30 metros, com munck, cesto aéreo e escalada, inclusive perto da rede elétrica (área isolada, EPIs, descida controlada dos galhos). Casas, condomínios, comércios, indústrias e áreas rurais.
+- Remoção de árvores: derrubada em partes, de forma controlada, com retirada de galhos e troncos. Em Joinville, a autorização da SAMA muitas vezes é exigida; a avaliação diz se a árvore precisa.
+- Poda e remoção de palmeiras: limpeza de folhas secas e cachos, poda e remoção de palmeiras altas.
+- Roçada e limpeza de terreno: lotes, chácaras, condomínios e áreas industriais, com retirada de galhos, troncos e entulho vegetal.
+
+## Como pedir orçamento
+- Mandar uma foto da árvore (ou do terreno) e o endereço pelo WhatsApp: +55 47 99943-9286.
+- O valor sai por orçamento e muda com altura, acesso, risco ao redor, quantidade de árvores e volume de resíduos. Não há tabela de preço pública. O orçamento é sem compromisso.
+- Quando o caso pede, a equipe faz visita técnica antes de fechar o valor.
+- Emergência (árvore caída ou com risco de queda): ligue para +55 47 99943-9286. Atendimento emergencial quando necessário.
+
+## Cidades atendidas
+Joinville, Araquari, São Francisco do Sul, Garuva, Balneário Barra do Sul, Guaramirim, Jaraguá do Sul, Schroeder, Barra Velha, Balneário Piçarras, Penha, Navegantes, Itajaí e Balneário Camboriú. Outras cidades de Santa Catarina sob orçamento, com visita ao local.
+
+## Clientes
+Essencis Catarinense, Laureano, Arca da Aliança, Naval Sul, TRG, Farm Hill, Bom Jesus/IELUSC.
 
 ## Páginas
-- [Página inicial](https://rspoda.com.br/): serviços, galeria, perguntas frequentes e pedido de orçamento
-- [Poda de árvores](https://rspoda.com.br/poda-de-arvores): até 30 metros, com munck, cesto aéreo e escalada, inclusive perto da rede elétrica
-- [Remoção de árvores](https://rspoda.com.br/remocao-de-arvores)
+- [Início](https://rspoda.com.br/): serviços, como funciona, perguntas frequentes e pedido de orçamento
+- [Poda de árvores em Joinville](https://rspoda.com.br/poda-de-arvores): até 30 metros, munck, cesto aéreo e escalada
+- [Remoção de árvores em Joinville](https://rspoda.com.br/remocao-de-arvores): derrubada em partes, com retirada dos galhos e troncos
 - [Poda e remoção de palmeiras](https://rspoda.com.br/poda-e-remocao-de-palmeiras)
 - [Roçada e limpeza de terreno](https://rspoda.com.br/rocada-e-limpeza-de-terreno)
-- [Autorização para cortar árvore em Joinville](https://rspoda.com.br/autorizacao-para-corte-de-arvore): ajudamos a pedir na SAMA
-- [Região atendida](https://rspoda.com.br/regiao-atendida)
-- Preço: só por orçamento, sem compromisso, a partir de uma foto pelo WhatsApp.
+- [Autorização para cortar árvore em Joinville](https://rspoda.com.br/autorizacao-para-corte-de-arvore): quando costuma precisar da SAMA e como saber se a sua árvore precisa
+- [Cidades atendidas](https://rspoda.com.br/regiao-atendida)
 - [Sitemap](https://rspoda.com.br/sitemap.xml)
+
+## Limites
+- A RS Poda não publica preço fechado nem promete autorização: quem autoriza o corte de árvore em Joinville é a SAMA, a secretaria de meio ambiente da prefeitura.
+- A RS Poda ainda não tem avaliações públicas no Google.

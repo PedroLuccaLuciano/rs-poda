@@ -11,25 +11,54 @@ import { useEffect, type ReactNode } from "react";
 // CSS inline no <head>: evita uma requisição bloqueante antes do primeiro render.
 import appCss from "../styles.css?inline";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { BarraFixa } from "@/components/BarraFixa";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { PhoneLink } from "@/components/PhoneLink";
+import { MENSAGENS, PHONE_URL, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import { trackPhoneClick } from "@/lib/analytics";
+
+const OG_404 = "https://rspoda.com.br/images/og-rs-poda.jpg";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          A página que você procura não existe ou mudou de endereço.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Voltar para o início
-          </Link>
-        </div>
-      </div>
+    <div className="min-h-screen bg-copa pb-[88px] md:pb-0">
+      {/* React 19 leva estas tags para o <head>: a 404 não herda nada da home e não é indexada. */}
+      <title>Página não encontrada | RS Poda</title>
+      <meta name="robots" content="noindex" />
+      <meta property="og:title" content="Página não encontrada | RS Poda" />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="RS Poda" />
+      <meta property="og:locale" content="pt_BR" />
+      <meta property="og:image" content={OG_404} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <Header />
+      <BarraFixa />
+      <main>
+        <section className="on-copa bg-copa text-white">
+          <div className="wrap py-16 lg:py-24">
+            <h1 className="t-h1 max-w-[20ch] text-white">Página não encontrada</h1>
+            <p className="mt-4 max-w-[34rem] text-[17px] text-white/90 lg:text-[18px]">
+              A página que você procura não existe ou mudou de endereço. Para pedir orçamento, ligue{" "}
+              <a href={PHONE_URL} onClick={() => trackPhoneClick("404_texto")} className="link-acao">
+                {WHATSAPP_DISPLAY}
+              </a>
+              .
+            </p>
+            <div className="mt-7 flex flex-col items-stretch gap-1 sm:items-start">
+              <WhatsAppButton id="cta-topo" location="404" message={MENSAGENS.geral}>
+                Mandar foto da árvore no WhatsApp
+              </WhatsAppButton>
+              <PhoneLink location="404_ligar" className="mt-1 text-[17px]" />
+            </div>
+            <Link to="/" className="link-acao mt-4 inline-flex min-h-11 items-center">
+              Voltar para o início
+            </Link>
+          </div>
+        </section>
+      </main>
+      <Footer />
     </div>
   );
 }
@@ -56,13 +85,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-marinho px-6 font-semibold text-white transition-colors hover:bg-[#0a3a82]"
           >
             Tentar de novo
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-marinho px-6 font-semibold text-marinho transition-colors hover:bg-seiva"
           >
             Voltar para o início
           </a>
@@ -73,28 +102,15 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRoute({
+  // Título, descrição e og:* ficam em cada rota (nada herdado da home). A 404 tem os dela e noindex.
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "RS Poda | Poda de Árvores e Roçada" },
-      {
-        name: "description",
-        content:
-          "Poda de árvores, remoção de árvores e roçada com equipe profissional e limpeza completa. Orçamento gratuito pelo WhatsApp.",
-      },
       { name: "author", content: "RS Poda" },
-      { name: "theme-color", content: "#07502c" },
-      { property: "og:title", content: "RS Poda | Poda de Árvores e Roçada" },
-      {
-        property: "og:description",
-        content:
-          "Poda de árvores, remoção de árvores e roçada com equipe profissional e limpeza completa.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#173A24" },
     ],
-    links: [{ rel: "icon", type: "image/png", href: "/images/opt/icone3-64.png" }],
+    links: [{ rel: "icon", type: "image/png", href: "/favicon.png" }],
   }),
 
   shellComponent: RootShell,

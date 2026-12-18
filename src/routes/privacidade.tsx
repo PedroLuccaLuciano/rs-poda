@@ -12,6 +12,18 @@ export const Route = createFileRoute("/privacidade")({
         name: "description",
         content: "Como a RS Poda trata os dados de quem visita o site e pede orçamento.",
       },
+      { property: "og:title", content: "Política de Privacidade | RS Poda" },
+      {
+        property: "og:description",
+        content: "Como a RS Poda trata os dados de quem visita o site e pede orçamento.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://rspoda.com.br/privacidade" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:site_name", content: "RS Poda" },
+      { property: "og:image", content: "https://rspoda.com.br/images/og-rs-poda.jpg" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://rspoda.com.br/images/og-rs-poda.jpg" },
     ],
     links: [{ rel: "canonical", href: "https://rspoda.com.br/privacidade" }],
   }),
@@ -22,7 +34,7 @@ function Privacidade() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="mx-auto max-w-3xl px-4 pb-16 pt-28 text-foreground">
+      <main className="mx-auto max-w-3xl px-4 pb-16 pt-12 text-foreground">
         <h1 className="text-3xl font-bold text-primary">Política de Privacidade</h1>
         <p className="mt-2 text-sm text-muted-foreground">Atualizada em 6 de novembro de 2026.</p>
 

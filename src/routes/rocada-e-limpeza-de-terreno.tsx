@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { HardHat, Leaf, MapPin, Recycle } from "lucide-react";
 import { ServicePage, servicePageHead, DUVIDAS_GERAIS, type Duvida } from "@/components/ServicePage";
 import { MENSAGENS } from "@/lib/whatsapp";
 
@@ -8,59 +7,57 @@ const PATH = "/rocada-e-limpeza-de-terreno";
 const duvidas: Duvida[] = [
   {
     q: "Como é feito o orçamento da roçada?",
-    a: "Só por orçamento, sem medir: mande pelo WhatsApp uma foto do terreno e o endereço que respondemos com o valor.",
+    a: "Só por orçamento, sem medir: mande uma foto do terreno e o endereço pelo WhatsApp e respondemos com o valor.",
   },
   {
     q: "Recolhem o mato cortado?",
     a: "Sim. Recolhemos galhos, troncos e o material cortado e entregamos a área organizada. O descarte é combinado no orçamento.",
   },
-  ...DUVIDAS_GERAIS.filter((d) => d.q !== "Até que altura vocês trabalham?"),
+  ...DUVIDAS_GERAIS,
 ];
 
 export const Route = createFileRoute("/rocada-e-limpeza-de-terreno")({
   head: () =>
     servicePageHead({
       path: PATH,
-      title: "Roçada e Limpeza de Terreno em Joinville e Araquari | RS Poda",
+      title: "Roçada e Limpeza de Terreno em Joinville | RS Poda",
       description:
-        "Roçada e limpeza de terrenos em Joinville, Araquari e região: lotes, chácaras, condomínios e áreas industriais. Recolhemos o material cortado. Orçamento grátis pelo WhatsApp.",
+        "Roçada de terreno, lote e chácara em Joinville e Araquari, com retirada de galhos e entulho vegetal. Orçamento pelo WhatsApp com foto do terreno.",
       serviceName: "Roçada e limpeza de terreno",
+      serviceDescription:
+        "Roçada de lotes, chácaras, condomínios e áreas industriais, com retirada de galhos, troncos e entulho vegetal, em Joinville, Araquari e região.",
       duvidas,
+      preload: "terreno-limpo",
     }),
   component: () => (
     <ServicePage
       slug="rocada"
       path={PATH}
       message={MENSAGENS.rocada}
-      hero={{ image: "rocada1", alt: "Roçada de gramado com roçadeira costal e EPIs" }}
-      h1="Roçada e limpeza de terreno em Joinville e região"
-      intro="Roçamos lotes, chácaras, condomínios e áreas industriais, e recolhemos galhos, troncos e entulho vegetal, com a área entregue organizada."
-      destaques={[
-        { icon: Leaf, title: "Roçada", text: "Lotes, chácaras e empresas" },
-        { icon: Recycle, title: "Limpeza", text: "Galhos e entulho vegetal" },
-        { icon: HardHat, title: "Equipe com EPIs", text: "Roçadeiras profissionais" },
-        { icon: MapPin, title: "Joinville e Araquari", text: "E mais 12 cidades" },
-      ]}
+      botao="Mandar foto do terreno no WhatsApp"
+      hero={{ image: "terreno-limpo", alt: "Terreno roçado e limpo, com casas ao fundo" }}
+      h1="Roçada e limpeza de terreno em Joinville e Araquari"
+      intro="A RS Poda faz roçada de lotes, chácaras, condomínios e áreas industriais em Joinville, Araquari e região, com roçadeira costal e equipe com EPIs. Recolhemos galhos, troncos e entulho vegetal e entregamos a área organizada. O orçamento sai por uma foto do terreno e o endereço."
       blocos={[
         {
           title: "Como funciona",
           body: (
             <p>
-              Você manda uma foto do terreno pelo WhatsApp, passamos o orçamento e combinamos o dia. A
-              equipe roça o terreno, recolhe o material cortado e deixa a área organizada.
+              Você manda a foto do terreno e o endereço. Passamos o valor pelo WhatsApp, sem precisar medir. No dia, a
+              equipe roça, recolhe o material cortado e deixa a área limpa. O descarte é combinado no orçamento.
             </p>
           ),
         },
       ]}
-      usosTitle="O que fazemos"
+      usosTitle="Para quem"
       usos={[
-        { title: "Terrenos e lotes", text: "Roçada de mato alto em terreno baldio ou à venda." },
-        { title: "Chácaras", text: "Roçada de áreas grandes e pastos." },
-        { title: "Condomínios e empresas", text: "Manutenção de áreas verdes e pátios." },
-        { title: "Retirada de resíduos", text: "Recolhimento de galhos, troncos e entulho vegetal." },
+        { title: "Terrenos e lotes", text: "Com mato alto, baldios ou à venda." },
+        { title: "Chácaras e áreas grandes", text: "Roçada de área extensa." },
+        { title: "Condomínios e empresas", text: "Áreas verdes e pátios." },
+        { title: "Entulho vegetal", text: "Retirada de galhos, troncos e restos de poda." },
       ]}
-      fotos={[{ image: "rocada1", alt: "Roçada de gramado com roçadeira costal e EPIs", category: "Roçada" }]}
-      duvidasTitle="Dúvidas sobre roçada e limpeza"
+      precoTitle="Quanto custa roçar um terreno?"
+      duvidasTitle="Dúvidas sobre roçada"
       duvidas={duvidas}
     />
   ),

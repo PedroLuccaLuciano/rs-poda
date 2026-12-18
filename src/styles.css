@@ -1,39 +1,22 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "@fontsource/archivo/latin-600.css";
 @import "@fontsource/archivo/latin-700.css";
 @import "@fontsource/archivo/latin-800.css";
-@import "@fontsource/archivo/latin-900.css";
 @import "@fontsource/barlow/latin-400.css";
 @import "@fontsource/barlow/latin-500.css";
 @import "@fontsource/barlow/latin-600.css";
-@import "@fontsource/barlow/latin-700.css";
-
-@custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * RS Poda — cores e fontes de identidade.md (cores em hex de propósito: são os valores
+ * conferidos de contraste). Amarelo (--obra) só no botão principal de WhatsApp.
  */
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -48,125 +31,49 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-accent-text: var(--accent-text);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-whatsapp: var(--whatsapp);
-  --color-whatsapp-foreground: var(--whatsapp-foreground);
-  --color-brand-navy: var(--brand-navy);
-  --color-brand-green: var(--brand-green);
-  --shadow-cta: var(--shadow-cta);
-  --shadow-float: var(--shadow-float);
-  --shadow-card: var(--shadow-card);
+  --color-copa: var(--copa);
+  --color-marinho: var(--marinho);
+  --color-obra: var(--obra);
+  --color-folha-texto: var(--folha-texto);
+  --color-broto: var(--broto);
+  --color-seiva: var(--seiva);
   --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --radius: 0.5rem;
-  --brand-navy: oklch(0.38 0.09 155);
-  --brand-green: oklch(0.78 0.15 85);
+  --copa: #173a24;
+  --marinho: #022d67;
+  --obra: #f5be2b;
+  --folha: #7a9a2a;
+  --folha-texto: #4b6416;
+  --broto: #b9d36a;
+  --seiva: #f1f5eb;
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.22 0.03 262);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.03 262);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.03 262);
-  --primary: oklch(0.38 0.09 155);
-  --primary-foreground: oklch(0.985 0.005 260);
-  --secondary: oklch(0.96 0.012 250);
-  --secondary-foreground: oklch(0.38 0.09 155);
-  --muted: oklch(0.965 0.008 250);
-  --muted-foreground: oklch(0.5 0.03 258);
-  --accent: oklch(0.78 0.15 85);
-  --accent-text: oklch(0.5 0.12 80);
-  --accent-foreground: oklch(1 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.912 0.014 255);
-  --input: oklch(0.912 0.014 255);
-  --ring: oklch(0.78 0.15 85);
-  /* Verde escuro o bastante para texto branco passar no contraste AA (4.5:1). */
-  --whatsapp: oklch(0.527 0.154 150.069);
-  --whatsapp-foreground: oklch(1 0 0);
-
-  --gradient-hero: linear-gradient(
-    100deg,
-    color-mix(in oklab, var(--brand-navy) 94%, black) 0%,
-    color-mix(in oklab, var(--brand-navy) 78%, transparent) 62%,
-    transparent 100%
-  );
-  --shadow-cta: 0 10px 24px -10px color-mix(in oklab, var(--brand-green) 65%, transparent);
-  --shadow-float: 0 12px 30px -8px oklch(0 0 0 / 0.35);
-  --shadow-card: 0 8px 26px -18px oklch(0.22 0.03 262 / 0.6);
-
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: #ffffff;
+  --foreground: #131b29;
+  --card: #ffffff;
+  --card-foreground: #131b29;
+  --popover: #ffffff;
+  --popover-foreground: #131b29;
+  --primary: var(--marinho);
+  --primary-foreground: #ffffff;
+  --secondary: var(--seiva);
+  --secondary-foreground: var(--marinho);
+  --muted: var(--seiva);
+  --muted-foreground: #596475;
+  --accent: var(--seiva);
+  --accent-foreground: var(--marinho);
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #dce3d3;
+  --input: #dce3d3;
+  --ring: var(--marinho);
 }
 
 @layer base {
@@ -176,12 +83,34 @@
 
   html {
     scroll-behavior: smooth;
+    /* O cabeçalho é fixo: a seção não pode ficar escondida atrás dele ao pular pelo menu. */
+    scroll-padding-top: 76px;
+  }
+
+  /* Âncoras do menu: cabeçalho fixo de 65 px (celular) e 81 px (computador). */
+  [id] {
+    scroll-margin-top: 80px;
+  }
+  @media (min-width: 1024px) {
+    [id] {
+      scroll-margin-top: 96px;
+    }
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: var(--background);
+    color: var(--foreground);
     font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 18px;
+    }
   }
 
   h1,
@@ -191,9 +120,238 @@
     font-family: var(--font-display);
     letter-spacing: -0.015em;
   }
+
+  /* Foco de teclado: marinho no claro, amarelo no verde-copa (.on-copa), marinho no botão amarelo. */
+  :focus-visible {
+    outline: 3px solid var(--marinho);
+    outline-offset: 2px;
+  }
+  .on-copa :focus-visible {
+    outline-color: var(--obra);
+  }
+  .btn-obra:focus-visible {
+    outline-color: var(--marinho);
+  }
+  .on-copa .btn-obra:focus-visible {
+    outline-color: #ffffff;
+  }
 }
 
-@utility hero-overlay {
-  background-image: var(--gradient-hero);
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1200px;
+    padding-inline: 20px;
+  }
+  .sec {
+    padding-block: 56px;
+  }
+  .t-h1,
+  .t-h2,
+  .t-h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  .t-h1 {
+    font-weight: 800;
+    font-size: 34px;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .t-h2 {
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: var(--marinho);
+  }
+  .t-h3 {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--marinho);
+  }
+  .on-copa .t-h2,
+  .on-copa .t-h3 {
+    color: #ffffff;
+  }
+  .t-apoio {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+  }
+  .on-copa .t-apoio {
+    color: rgb(255 255 255 / 0.78);
+  }
+  @media (min-width: 1024px) {
+    .wrap {
+      padding-inline: 32px;
+    }
+    .sec {
+      padding-block: 96px;
+    }
+    .t-h1 {
+      font-size: 60px;
+    }
+    .t-h2 {
+      font-size: 44px;
+    }
+    .t-h3 {
+      font-size: 24px;
+    }
+    .t-apoio {
+      font-size: 16px;
+    }
+  }
+
+  /* Botão principal: amarelo, 56 px, afunda 2% ao tocar. */
+  .btn-obra {
+    display: inline-flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 12px;
+    background: var(--obra);
+    padding: 0 24px;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #131b29;
+    text-align: center;
+    transition:
+      background-color 0.15s,
+      transform 0.1s;
+  }
+  .btn-obra:hover {
+    background: #ffcd4d;
+  }
+  .btn-obra:active {
+    transform: scale(0.98);
+  }
+  /* Celular: o texto de 33 caracteres precisa caber em 1 linha (390 px: 17 px; 360 px: 16 px). */
+  @media (max-width: 419px) {
+    .btn-obra {
+      gap: 8px;
+      padding-inline: 12px;
+      font-size: 17px;
+    }
+    .btn-obra svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  @media (max-width: 379px) {
+    .btn-obra {
+      font-size: 16px;
+      padding-inline: 10px;
+    }
+    /* 360 px: sem o ícone o texto de 33 caracteres cabe em 1 linha. */
+    .btn-obra svg {
+      display: none;
+    }
+  }
+
+  /* Link de ação no meio da página (sublinhado, nunca botão cheio). */
+  .link-acao {
+    font-weight: 600;
+    color: var(--marinho);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+    transition: text-decoration-color 0.15s;
+  }
+  .link-acao:hover {
+    text-decoration-color: var(--folha-texto);
+  }
+  .on-copa .link-acao {
+    color: #ffffff;
+  }
+  .on-copa .link-acao:hover {
+    text-decoration-color: var(--broto);
+  }
+
+  /* Lista numerada dentro dos blocos de texto das páginas de serviço (círculo de 32 px, como os passos da home). */
+  .bloco ol {
+    display: grid;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    counter-reset: passo;
+  }
+  .bloco ol > li {
+    position: relative;
+    min-height: 32px;
+    padding-left: 48px;
+    counter-increment: passo;
+  }
+  .bloco ol > li::before {
+    content: counter(passo);
+    position: absolute;
+    left: 0;
+    top: -2px;
+    display: flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--marinho);
+    border-radius: 9999px;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--marinho);
+  }
+
+  /* Perguntas frequentes: <details> nativo, resposta sempre no HTML. */
+  details.faq > summary {
+    list-style: none;
+  }
+  details.faq > summary::-webkit-details-marker {
+    display: none;
+  }
+  details.faq[open] .faq-mais {
+    display: none;
+  }
+  details.faq:not([open]) .faq-menos {
+    display: none;
+  }
+
+  /* Alcance da régua: sobe uma vez de 0 a 30 m. */
+  .alcance {
+    transform-box: fill-box;
+    transform-origin: bottom;
+  }
+  .alcance[data-fase="armado"] {
+    transform: scaleY(0);
+  }
+  .alcance[data-fase="vai"] {
+    transform: scaleY(1);
+    transition: transform 700ms ease-out;
+  }
+
+  /* Barra fixa do celular: entra deslizando 200 ms. */
+  .barra-fixa {
+    transform: translateY(110%);
+    transition: transform 200ms ease-out;
+  }
+  .barra-fixa[data-visivel="true"] {
+    transform: translateY(0);
+  }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .barra-fixa,
+  .alcance[data-fase="vai"],
+  .btn-obra {
+    transition: none;
+  }
+  .btn-obra:active {
+    transform: none;
+  }
+}

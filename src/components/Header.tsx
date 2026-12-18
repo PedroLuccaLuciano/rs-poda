@@ -1,14 +1,11 @@
 import { useEffect, useState } from "react";
-import logo from "@/assets/logo-rs.png.asset.json";
-import { Mail, Phone } from "lucide-react";
-import { PHONE_URL } from "@/lib/whatsapp";
-import { trackEmailClick, trackPhoneClick } from "@/lib/analytics";
-import { EMAIL, EMAIL_URL } from "@/lib/email";
-import { WhatsAppButton } from "./WhatsAppButton";
+import { Menu, Phone, X } from "lucide-react";
+import { PHONE_URL, whatsappUrl, MENSAGENS } from "@/lib/whatsapp";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
 
 const links = [
   { href: "/#servicos", label: "Serviços" },
-  { href: "/#trabalhos", label: "Galeria" },
+  { href: "/#trabalhos", label: "Trabalhos" },
   { href: "/#clientes", label: "Clientes" },
   { href: "/#area", label: "Onde atendemos" },
   { href: "/#faq", label: "Dúvidas" },
@@ -16,32 +13,35 @@ const links = [
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [aberto, setAberto] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 4);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!aberto) return;
+    const fecha = (e: KeyboardEvent) => e.key === "Escape" && setAberto(false);
+    window.addEventListener("keydown", fecha);
+    return () => window.removeEventListener("keydown", fecha);
+  }, [aberto]);
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-shadow ${
-        scrolled ? "bg-background/95 shadow-card backdrop-blur" : "bg-background/85 backdrop-blur"
-      }`}
+      className={`sticky top-0 z-40 border-b bg-white ${scrolled ? "border-border" : "border-transparent"}`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20">
-        <a href="/" className="flex items-center gap-3" aria-label="RS Poda — início">
+      <div className="wrap flex h-16 items-center justify-between gap-4 lg:h-20">
+        <a href="/" className="flex min-h-11 min-w-11 shrink-0 items-center rounded-md" aria-label="RS Poda, página inicial">
           <img
-            src="/images/opt/icone3-h96.webp"
-            alt="Logotipo RS Poda"
-            width={48}
-            height={48}
-            className="h-10 w-auto sm:h-12"
+            src="/images/opt/icone3.webp"
+            alt="RS Poda"
+            width={105}
+            height={88}
+            className="h-10 w-auto lg:h-12"
           />
-          <span className="hidden text-sm font-bold leading-tight text-primary sm:block">
-            RS Poda
-          </span>
         </a>
 
         <nav aria-label="Navegação principal" className="hidden items-center gap-7 lg:flex">
@@ -49,38 +49,65 @@ export function Header() {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-foreground/80 transition-colors hover:text-accent"
+              className="inline-flex min-h-11 items-center rounded-md text-[15px] font-medium text-foreground/80 underline-offset-8 transition-colors hover:text-marinho hover:underline"
             >
               {l.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-3">
           <a
             href={PHONE_URL}
             onClick={() => trackPhoneClick("header")}
             aria-label="Ligar para a RS Poda"
-            className="grid size-11 place-items-center rounded-md border-2 border-primary/30 text-primary transition-colors hover:bg-secondary sm:size-12"
+            className="hidden size-11 place-items-center rounded-xl border-2 border-marinho/25 text-marinho transition-colors hover:bg-seiva lg:grid"
           >
             <Phone aria-hidden="true" className="size-5" />
           </a>
-          {EMAIL && (
-            <a
-              href={EMAIL_URL}
-              onClick={() => trackEmailClick("header")}
-              aria-label="Pedir orçamento por e-mail"
-              className="hidden size-12 place-items-center rounded-md border-2 border-primary/30 text-primary transition-colors hover:bg-secondary sm:grid"
-            >
-              <Mail aria-hidden="true" className="size-5" />
-            </a>
-          )}
-          <WhatsAppButton location="header" size="lg">
-            <span className="hidden sm:inline">Pedir orçamento</span>
-            <span className="sm:hidden">Orçamento</span>
-          </WhatsAppButton>
+          <a
+            href={whatsappUrl(MENSAGENS.geral)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick("header")}
+            className="hidden h-11 items-center rounded-xl bg-marinho px-5 text-[16px] font-semibold text-white transition-colors hover:bg-[#0a3a82] active:scale-[0.98] lg:inline-flex"
+          >
+            Mandar foto
+          </a>
+          <button
+            type="button"
+            aria-expanded={aberto}
+            aria-controls="menu-celular"
+            onClick={() => setAberto((v) => !v)}
+            className="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-xl border-2 border-marinho/25 px-3 text-[16px] font-semibold text-marinho transition-colors hover:bg-seiva lg:hidden"
+          >
+            {aberto ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
+            {aberto ? "Fechar" : "Menu"}
+          </button>
         </div>
       </div>
+
+      {aberto && (
+        <nav
+          id="menu-celular"
+          aria-label="Menu"
+          className="border-t border-border bg-white shadow-[0_12px_24px_-12px_rgb(19_27_41/0.3)] lg:hidden"
+        >
+          <ul className="wrap py-2">
+            {links.map((l) => (
+              <li key={l.href} className="border-b border-border last:border-0">
+                <a
+                  href={l.href}
+                  onClick={() => setAberto(false)}
+                  className="flex min-h-14 items-center text-[18px] font-semibold text-marinho"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
