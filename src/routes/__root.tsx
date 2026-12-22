@@ -15,6 +15,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BarraFixa } from "@/components/BarraFixa";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { WhatsAppFlutuante } from "@/components/WhatsAppFlutuante";
 import { PhoneLink } from "@/components/PhoneLink";
 import { MENSAGENS, PHONE_URL, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 import { trackPhoneClick } from "@/lib/analytics";
@@ -142,5 +143,10 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   // Required: nested routes render here. Removing <Outlet /> breaks all child routes.
-  return <Outlet />;
+  return (
+    <>
+      <Outlet />
+      <WhatsAppFlutuante />
+    </>
+  );
 }
